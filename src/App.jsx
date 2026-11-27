@@ -1,5 +1,6 @@
 import Header from './components/Header.jsx'
 import './App.css'
+import UserInput from './components/UserInput';
 
 function App() {
   
@@ -8,7 +9,10 @@ function App() {
       <Header
         title="Investment Calculator"
         subtitle="Plan your financial future" />
+
+        <UserInput />
     </>
+    
   )
 }
 
