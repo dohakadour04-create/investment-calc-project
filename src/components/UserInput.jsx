@@ -1,14 +1,8 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 import '../App.css'
 
-const UserInput = () => {
+const UserInput = ({ userInput, onInputChange }) => {
 
-  const [userInput, setUserInput] = useState({
-  initialInvestment: 10000,
-  annualInvestment: 1200,
-  expectedReturn: 6,
-  duration: 10
-});
 
 const [currency, setCurrency] = useState('USD');
 
@@ -19,34 +13,15 @@ const currencySymbols = {
 };
 
 const handleChange = (inputIdentifier, newValue) => {
-  if (newValue === '') {
-    setUserInput((prevUserInput) => ({
-      ...prevUserInput,
-      [inputIdentifier]: ''
-    }));
-    return;
-  }
+    const value = Number(newValue);
 
-  const value = Number(newValue);
+    if (value < 1 || newValue === '') {
+        return;
+    }
 
-  if (value < 1) {
-    return;
-  }
-
-  setUserInput((prevUserInput) => ({
-    ...prevUserInput,
-    [inputIdentifier]: value
-  }));
+    onInputChange(inputIdentifier, value);
 };
 
-const handleReset = () => {
-  setUserInput({
-    initialInvestment: 10000,
-    annualInvestment: 1200,
-    expectedReturn: 6,
-    duration: 10
-  });
-};
 
   return (
   <section id="user-input">
@@ -112,9 +87,6 @@ const handleReset = () => {
           onChange={(e) => handleChange('duration', e.target.value)} />
     </div>
 
-    <button type="button" onClick={handleReset}>
-      Reset
-    </button>
 
     </form>
   </section>
