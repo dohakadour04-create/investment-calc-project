@@ -10,6 +10,7 @@ import {
     Tooltip,
     Legend
 } from 'chart.js';
+import { color } from 'chart.js/helpers';
 
 ChartJS.register(
     CategoryScale,
@@ -24,7 +25,7 @@ ChartJS.register(
 function InvestmentChart({ resultData }) {
 
     const chartData = {
-    labels: resultData.map((yearData) => `Year ${yearData.year}`),
+    labels: resultData.map((periodData) => periodData.period),
     datasets: [
         {
             label: 'Investment Value',

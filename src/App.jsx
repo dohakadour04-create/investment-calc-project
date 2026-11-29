@@ -14,6 +14,10 @@ function App() {
     duration: 10
 });
 
+const [currency, setCurrency] = useState('GBP');
+
+const [frequency, setFrequency] = useState('yearly');
+
 const handleInputChange = (inputIdentifier, newValue) => {
     setUserInput((prevUserInput) => ({
         ...prevUserInput,
@@ -29,9 +33,15 @@ const handleInputChange = (inputIdentifier, newValue) => {
 
       <UserInput
           userInput={userInput}
-          onInputChange={handleInputChange} />
+          onInputChange={handleInputChange}
+          currency={currency}
+          onCurrencyChange={setCurrency} />
 
-      <OutputData inputValue={userInput} />
+      <OutputData
+          inputValue={userInput}
+          currency={currency}
+          frequency={frequency}
+          onFrequencyChange={setFrequency} />
     </>
     
   )

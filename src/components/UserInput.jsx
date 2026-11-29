@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import '../App.css'
 
-const UserInput = ({ userInput, onInputChange }) => {
+const UserInput = ({ userInput, onInputChange, currency, onCurrencyChange }) => {
 
-
-const [currency, setCurrency] = useState('USD');
 
 const currencySymbols = {
   USD: '$',
@@ -32,7 +30,7 @@ const handleChange = (inputIdentifier, newValue) => {
         <select
           id="currency"
           value={currency}
-          onChange={(e) => setCurrency(e.target.value)} >
+          onChange={(e) => onCurrencyChange(e.target.value)}>
           <option value="USD">USD ($)</option>
           <option value="EUR">EUR (€)</option>
           <option value="GBP">GBP (£)</option>

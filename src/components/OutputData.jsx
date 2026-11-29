@@ -1,13 +1,14 @@
-import { calculateInvestmentResults } from '../util/investments.js';
+import { calculateInvestmentResults, formatter } from '../util/investments.js';
 import InvestmentChart from './InvestmentChart.jsx';
 
-function OutputData({ inputValue }) {
-
+function OutputData({ inputValue, currency, frequency, onFrequencyChange }) {
+    
     const resultData = calculateInvestmentResults({
         initialInvestment: +inputValue.initialInvestment,
         annualInvestment: +inputValue.annualInvestment,
         expectedReturn: +inputValue.expectedReturn,
-        duration: +inputValue.duration
+        duration: +inputValue.duration,
+        frequency: frequency
     });
 
     const isInputValid =
@@ -24,8 +25,39 @@ const highestInterest = Math.max(
     ...resultData.map((yearData) => yearData.interest)
 );
 
+const currencyFormatter = formatter(currency);
+
+const finalYear = resultData[resultData.length - 1];
+
+const totalInvested = finalYear.investedCapital;
+
+const totalInterestEarned = finalYear.totalInterest;
+
+const finalInvestmentValue = finalYear.investmentValue;
+
     return (
     <>
+
+    <div className="frequency-selector">
+        <label htmlFor="frequency">View results:</label>
+
+        <select
+            id="frequency"
+            value={frequency}
+            onChange={(e) => onFrequencyChange(e.target.value)} >
+            <option value="yearly">Yearly</option>
+            <option value="monthly">Monthly</option>
+        </select>
+    </div>
+
+    <div className="summary">
+        <h2>Investment Summary</h2>
+        
+        <p>Total Invested: {currencyFormatter.format(totalInvested)}</p>
+        <p>Total Interest Earned: {currencyFormatter.format(totalInterestEarned)}</p>
+        <p>Final Investment Value: {currencyFormatter.format(finalInvestmentValue)}</p>
+    </div>
+
         <table>
             <thead>
                 <tr>
@@ -47,10 +79,10 @@ const highestInterest = Math.max(
                                 : 'transparent'
                         }}>
                         <td>{yearData.year}</td>
-                        <td>{yearData.investmentValue.toFixed(2)}</td>
-                        <td>{yearData.interest.toFixed(2)}</td>
-                        <td>{yearData.totalInterest.toFixed(2)}</td>
-                        <td>{yearData.investedCapital.toFixed(2)}</td>
+                        <td>{currencyFormatter.format(yearData.investmentValue)}</td>
+                        <td>{currencyFormatter.format(yearData.interest)}</td>
+                        <td>{currencyFormatter.format(yearData.totalInterest)}</td>
+                        <td>{currencyFormatter.format(yearData.investedCapital)}</td>
                     </tr>
                 ))}
             </tbody>
