@@ -4,6 +4,7 @@ import Header from './components/Header.jsx'
 import './App.css'
 import UserInput from './components/UserInput';
 import { calculateInvestmentResults, formatter } from './util/investments.js';
+import InvestmentCalculatorDebug from './components/InvestmentCalculatorDebug.jsx';
 
 
 function App() {
@@ -123,6 +124,8 @@ const handleInputChange = (inputIdentifier, newValue) => {
           currency={currency}
           frequency={frequency}
           onFrequencyChange={setFrequency} />
+
+      <InvestmentCalculatorDebug />
     </>
     
   )
