@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import '../App.css'
 
-const UserInput = ({ userInput, onInputChange, currency, onCurrencyChange }) => {
-
+const UserInput = ({ userInput, onInputChange, currency, onCurrencyChange, errors }) => {
 
 const currencySymbols = {
   USD: '$',
@@ -11,9 +10,9 @@ const currencySymbols = {
 };
 
 const handleChange = (inputIdentifier, newValue) => {
-    const value = Number(newValue);
+    const value = newValue === '' ? '' : Number(newValue);
 
-    if (value < 1 || newValue === '') {
+    if (value !== '' && value < 0) {
         return;
     }
 
@@ -38,17 +37,18 @@ const handleChange = (inputIdentifier, newValue) => {
       </div>
 
       <div className="input-group">
-        <label htmlFor="initialInvestment">
-          Initial Investment ({currencySymbols[currency]})
-        </label>
+        <label htmlFor="initialInvestment">Initial Investment</label>
         <input
-          type="number"
-          id="initialInvestment"
-          min="1"
-          required
-          value={userInput.initialInvestment}
-          onChange={(e) => handleChange('initialInvestment', e.target.value)}  />
+            id="initialInvestment"
+            type="number"
+            value={userInput.initialInvestment}
+            onChange={(event) =>
+                handleChange('initialInvestment', event.target.value)} />
       </div>
+
+      {errors.initialInvestment && (
+        <p className="error-message">{errors.initialInvestment}</p>
+    )}
 
       <div className="input-group">
         <label htmlFor="annualInvestment">
@@ -63,6 +63,10 @@ const handleChange = (inputIdentifier, newValue) => {
           onChange={(e) => handleChange('annualInvestment', e.target.value)} />
     </div>
 
+    {errors.annualInvestment && (
+      <p className="error-message">{errors.annualInvestment}</p>
+  )}
+
       <div className="input-group">
         <label htmlFor="expectedReturn">Expected Return (%)</label>
         <input
@@ -74,6 +78,10 @@ const handleChange = (inputIdentifier, newValue) => {
           onChange={(e) => handleChange('expectedReturn', e.target.value)} />
     </div>
 
+    {errors.expectedReturn && (
+      <p className="error-message">{errors.expectedReturn}</p>
+  )}
+
       <div className="input-group">
         <label htmlFor="duration">Duration (years)</label>
         <input
@@ -84,6 +92,10 @@ const handleChange = (inputIdentifier, newValue) => {
           value={userInput.duration}
           onChange={(e) => handleChange('duration', e.target.value)} />
     </div>
+
+    {errors.duration && (
+      <p className="error-message">{errors.duration}</p>
+  )}
 
 
     </form>
